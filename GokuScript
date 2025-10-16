@@ -1,0 +1,36 @@
+local player = game.Players.LocalPlayer
+
+player.CharacterAppearanceLoaded:Connect(function(character)
+
+	for _, item in ipairs(character:GetChildren()) do
+		if not table.find({"Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "HumanoidRootPart", "Expression", "ExpressionHolder"}, item.Name)
+			and not item:IsA("Folder") then
+			item:Destroy()
+		end
+	end
+
+
+	local skinColor = Color3.fromRGB(255, 204, 153) -- tom de pele padrão
+	for _, part in ipairs(character:GetChildren()) do
+		if part:IsA("BasePart") then
+			pcall(function()
+				part.Color = skinColor
+			end)
+		end
+	end
+
+
+	local shirt = Instance.new("Shirt")
+	shirt.ShirtTemplate = "rbxassetid://13433567316"
+	shirt.Parent = character
+
+	local pants = Instance.new("Pants")
+	pants.PantsTemplate = "rbxassetid://13434309409"
+	pants.Parent = character
+
+
+	local accessory = game:GetObjects("rbxassetid://18404336229")[1]
+	if accessory and accessory:IsA("Accessory") then
+		accessory.Parent = character
+	end
+end)
